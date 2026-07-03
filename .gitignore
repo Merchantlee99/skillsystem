@@ -1,0 +1,11 @@
+node_modules
+dist
+*.local
+.DS_Store
+
+# Local editor / tooling config (not for the public repo)
+.claude/
+
+# Playwright artifacts (screenshots are committed under docs/, browser binaries are not)
+/test-results/
+/playwright-report/
