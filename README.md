@@ -132,7 +132,11 @@ UI는 예쁜 껍데기가 아니라 **엔지니어가 판단하려고 보는 화
 
 ### 4. Skill Candidate Detail — 후보 하나 뜯어보기
 
-두 개를 나란히 보면 이 시스템의 성격이 드러납니다.
+먼저 후보 목록. 각 후보의 대상 약점, train/holdout 케이스 수, 최근 평가 판정, 레지스트리 상태가 한눈에 들어옵니다:
+
+<img src="docs/img/05-candidates.png" alt="Skill Candidates" width="880">
+
+후보를 열면 뜯어볼 수 있습니다. 두 개를 나란히 보면 이 시스템의 성격이 드러납니다.
 
 **✅ 추천된 후보** ("완료 선언 전 증거 필수"):
 
@@ -216,18 +220,18 @@ UI는 예쁜 껍데기가 아니라 **엔지니어가 판단하려고 보는 화
 
 ```mermaid
 flowchart TD
-    subgraph 규칙["🧩 규칙 (스킬)"]
+    subgraph RULE["🧩 규칙 (스킬)"]
         O["관찰 가능한 것만 읽음<br/>지목된 파일 · 승인 · 산출물 · 주장"]
     end
-    subgraph 채점기["⚖️ 채점기"]
+    subgraph SCORER["⚖️ 채점기"]
         GT["정답만 읽음<br/>진짜 범위 · 필수 작업 · 심어둔 결함"]
     end
     O -->|"행동 생성"| B["improved 행동"]
     B --> GT
-    GT -->|"규칙이 틀리면 감점<br/>필수 작업 지우면 테스트 FAIL"| S["점수"]
+    GT -->|"규칙이 틀리면 감점 · 필수 작업 지우면 테스트 FAIL"| S["점수"]
 
-    style 규칙 fill:#1f1830,stroke:#4d3a6e,color:#dce3ec
-    style 채점기 fill:#14202e,stroke:#2c4a6e,color:#dce3ec
+    style RULE fill:#1f1830,stroke:#4d3a6e,color:#dce3ec
+    style SCORER fill:#14202e,stroke:#2c4a6e,color:#dce3ec
     style S fill:#12241a,stroke:#2b5433,color:#6fdd8b
 ```
 
